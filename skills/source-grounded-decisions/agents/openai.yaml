@@ -1,4 +1,4 @@
 interface:
   display_name: "Source Grounded Decisions"
-  short_description: "Require authoritative sources before source-sensitive decisions."
-  default_prompt: "Use this skill to check MCP, local docs, llms.txt, official docs, and search fallback before making source-sensitive technical or factual decisions."
+  short_description: "Choose authoritative sources before source-sensitive decisions."
+  default_prompt: "Use this skill when technical or factual work depends on current, official, project-specific, or MCP-covered sources."
