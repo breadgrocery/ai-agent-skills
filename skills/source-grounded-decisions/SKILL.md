@@ -44,11 +44,18 @@ Each skipped layer needs a concrete reason, such as:
 - the target site has no `/llms.txt` or `/llms-full.txt`;
 - discovery found the specific official page to use;
 - the user explicitly provided the URL to use;
+- the user forbids network or external lookup;
 - the task is stable and not source-sensitive.
 
 If a relevant MCP exists, inspect it before using web docs or memory. Treat installed MCPs as user intent: domain overlap is enough to check.
 
+Treat prompt-provided project rules, local docs, and checked-in examples as local context. External docs may verify syntax, but they do not override project-specific constraints.
+
 If no MCP or local source answers, try `llmstxthub` before target-site `/llms.txt`; try target-site `/llms.txt` or `/llms-full.txt` before a specific official docs page.
+
+If the environment has no way to query `llmstxthub`, record that as unavailable instead of pretending it was checked.
+
+If the user explicitly provides an official URL, use it after relevant MCP/local checks; do not delay it behind generic discovery.
 
 ## Output Contract
 
@@ -59,6 +66,8 @@ MCP -> local -> llmstxthub -> /llms -> official docs -> search
 ```
 
 For concise user answers, do not dump bookkeeping. Mention the sources actually used and any non-obvious skipped layer. If a conclusion is inferred rather than directly stated by a source, label it as an inference.
+
+If the user forbids lookup or no source can be checked, either ask to verify or clearly label the answer as unverified and potentially stale. Do not mark it verified.
 
 ## Failure Patterns
 
